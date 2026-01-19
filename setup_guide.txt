@@ -1,0 +1,167 @@
+===============================================================================
+        LEAGUE OF LEGENDS MATCH TRACKER BOT - SETUP GUIDE
+===============================================================================
+
+PREREQUISITES
+-------------
+- Python 3.8+ installed on your computer
+- A Discord account
+- A League of Legends/Riot account
+
+===============================================================================
+
+STEP 1: INSTALL PYTHON DEPENDENCIES
+------------------------------------
+
+Open Command Prompt (Windows) or Terminal (Mac/Linux) and run:
+
+    pip install discord.py aiohttp
+
+===============================================================================
+
+STEP 2: CREATE A DISCORD BOT
+-----------------------------
+
+1. Go to https://discord.com/developers/applications/
+2. Click "New Application" and give it a name
+3. Go to the "Bot" tab in the left sidebar
+4. Click "Reset Token" and copy the token (save it somewhere safe!)
+5. Scroll down to "Privileged Gateway Intents"
+6. Enable "MESSAGE CONTENT INTENT" (check the box)
+7. Click "Save Changes"
+
+===============================================================================
+
+STEP 3: INVITE BOT TO YOUR SERVER
+----------------------------------
+
+1. Go to "OAuth2" → "URL Generator" in the left sidebar
+2. Under "Scopes", check: bot
+3. Under "Bot Permissions", check:
+   - Send Messages
+   - Embed Links
+   - Read Message History
+4. Copy the generated URL at the bottom
+5. Paste it in your browser and invite the bot to your server
+
+===============================================================================
+
+STEP 4: GET YOUR RIOT API KEY
+------------------------------
+
+1. Go to https://developer.riotgames.com/
+2. Sign in with your Riot/League account
+3. Click "Regenerate API Key"
+4. Copy the API key (note: this expires every 24 hours for development keys)
+
+===============================================================================
+
+STEP 5: CONFIGURE THE BOT SCRIPT
+---------------------------------
+
+1. Download/save the bot script as "lol_tracker_bot.py"
+2. Open it in a text editor (Notepad, VS Code, etc.)
+3. Find these lines at the top and replace them:
+
+    DISCORD_TOKEN = "YOUR_DISCORD_BOT_TOKEN"  # Paste your Discord token here
+    RIOT_API_KEY = "YOUR_RIOT_API_KEY"        # Paste your Riot API key here
+
+4. (Optional) Remove the default accounts from MONITORED_ACCOUNTS list:
+
+    MONITORED_ACCOUNTS = []  # Start with empty list
+
+5. Save the file
+
+===============================================================================
+
+STEP 6: RUN THE BOT
+-------------------
+
+Open Command Prompt/Terminal in the folder where you saved the script:
+
+    python lol_tracker_bot.py
+
+You should see:
+
+    [Bot Name] is now online!
+    Monitoring 0 accounts
+
+===============================================================================
+
+STEP 7: CONFIGURE IN DISCORD
+-----------------------------
+
+In your Discord server, run these commands:
+
+1. Set notification channel:
+   
+   !notifications
+   
+   (Run this in the channel where you want match updates)
+
+2. Add accounts to track:
+   
+   !add GameName#TAG
+   
+   Example: !add Doublelift#NA1
+
+3. Check status:
+   
+   !list
+
+4. Force a check:
+   
+   !check
+
+===============================================================================
+
+COMMANDS SUMMARY
+----------------
+
+!notifications  - Set notification channel
+!add GameName#TAG - Track an account
+!remove GameName#TAG - Untrack an account
+!list - View all tracked accounts
+!check - Manually check for new matches now
+
+===============================================================================
+
+TROUBLESHOOTING
+---------------
+
+Bot closes immediately:
+- Make sure you replaced the tokens in the script
+- Run from command line to see error messages
+
+"Privileged intents" error:
+- Enable MESSAGE CONTENT INTENT in Discord Developer Portal
+
+No matches detected:
+- API keys expire every 24 hours (regenerate daily)
+- Riot API can take 1-2 minutes to update after a game
+- Use !check to force an immediate check
+
+"Could not find account" error:
+- Verify the exact Riot ID format (GameName#TAG)
+- Check in League client for your exact name + tag
+
+===============================================================================
+
+DAILY MAINTENANCE
+-----------------
+
+Your Riot API key expires every 24 hours. To keep the bot running:
+
+1. Go to https://developer.riotgames.com/
+2. Click "Regenerate API Key"
+3. Update RIOT_API_KEY in the script
+4. Restart the bot
+
+For a permanent key, apply for a Personal/Production API key on the 
+Riot Developer Portal.
+
+===============================================================================
+
+That's it! Your bot should now be tracking League matches automatically.
+
+===============================================================================
